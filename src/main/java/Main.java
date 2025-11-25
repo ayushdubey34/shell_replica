@@ -3,10 +3,14 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws Exception {
         // TODO: Uncomment the code below to pass the first stage
-        while(true){
+        boolean flag =  true;
+        while(flag){
             System.out.print("$ ");
             Scanner sc  = new Scanner(System.in);
             String input = sc.nextLine();
+            if(input.equals("exit")){
+                break;
+            }
             System.out.println(input+": command not found");
         }
 
