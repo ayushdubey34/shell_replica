@@ -1,5 +1,6 @@
 import enums.InbuildCommand;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main {
@@ -11,16 +12,24 @@ public class Main {
             String input = sc.nextLine();
             String textArr[] = input.split(" ");
             if(textArr[0].equals("type")){
-                String command = (textArr != null && textArr.length > 1 && textArr[1] != null)
-                        ? textArr[1]
-                        : " ";
-                InbuildCommand inbuildCommand =  InbuildCommand.fromString(command);
-                if(inbuildCommand!=null){
-                    System.out.println(command+ " is a shell builtin");
+                if(textArr.length>1){
+                    String[] commandWords = Arrays.copyOfRange(textArr, 1, textArr.length);
+
+                    // Join the sub-array elements back into a single string separated by spaces
+                    String command = String.join(" ", commandWords);
+                    InbuildCommand inbuildCommand =  InbuildCommand.fromString(command);
+                    if(inbuildCommand!=null){
+                        System.out.println(command+ " is a shell builtin");
+                    }
+                    else{
+                        System.out.println(command+": not found");
+                    }
                 }
                 else{
-                    System.out.println("invalid_command: not found");
+                    // Case 2: Only "type" was entered
+                    System.out.println("Usage: type <command_name>");
                 }
+
             }
             else if(textArr[0].equals("echo")){
                 for (int i = 1; i < textArr.length; i++) {
