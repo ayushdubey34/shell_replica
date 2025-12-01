@@ -8,7 +8,10 @@ public class Main {
         // TODO: Uncomment the code below to pass the first stage
         Scanner sc  = new Scanner(System.in);
         while(true){
+
+            //System.out.println("path is: "+pathEnv);
             System.out.print("$ ");
+
             String input = sc.nextLine();
             String textArr[] = input.split(" ");
             if(textArr[0].equals("type")){
@@ -22,7 +25,7 @@ public class Main {
                         System.out.println(command+ " is a shell builtin");
                     }
                     else{
-                        System.out.println(command+": not found");
+                        InbuildCommand.excecutableFile(command);
                     }
                 }
                 else{
