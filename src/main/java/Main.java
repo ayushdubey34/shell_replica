@@ -1,6 +1,11 @@
 import enums.InbuildCommand;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -44,11 +49,63 @@ public class Main {
                 break;
             }
            else {
-               System.out.println(input+": command not found");
+                String[] parts = input.split("\\s+");
+                runCommand(parts);
+//               System.out.println(input+": command not found");
 
             }
         }
 
 
     }
+
+    private static void runCommand(String[] parts) {
+        String exe = findExecutable(parts[0]);
+        if (exe == null) {
+            System.out.println(parts[0] + ": command not found");
+            return;
+        }
+        List<String> cmd = new ArrayList<>();
+        cmd.add(exe);
+        for (int i=1;i<parts.length;i++){
+            cmd.add(parts[i]);
+        }
+        ProcessBuilder pb = new ProcessBuilder(cmd);
+        pb.redirectErrorStream(true);
+        try {
+            Process proc = pb.start();
+            BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(proc.getInputStream())
+            );
+
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+
+            proc.waitFor();
+        } catch (Exception e) {
+            System.out.println("Execution error: " + e.getMessage());
+        }
+    }
+
+    private static String findExecutable(String part) {
+        String pathEnv = System.getenv("PATH");
+        if (pathEnv == null || pathEnv.isEmpty()) {
+            //System.out.println(part + ": not found");
+            return null;
+        }
+        String directories[] = pathEnv.split(File.pathSeparator);
+        for (String directory : directories) {
+            File file = new File(directory, part);
+
+            // Check if file exists and has execute permissions
+            if (file.exists() && file.canExecute()) {
+                //System.out.println(command + " is " + file.getAbsolutePath());
+                return file.getAbsolutePath();
+            }
+        }
+        return null;
+    }
+
 }
