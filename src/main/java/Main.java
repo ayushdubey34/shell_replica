@@ -66,7 +66,7 @@ public class Main {
             return;
         }
         List<String> cmd = new ArrayList<>();
-        cmd.add(exe);
+        cmd.add(parts[0]);
         for (int i=1;i<parts.length;i++){
             cmd.add(parts[i]);
         }
